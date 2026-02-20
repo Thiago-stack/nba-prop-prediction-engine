@@ -104,8 +104,9 @@ if __name__ == "__main__":
     "min_mean_5","min_mean_10","min_trend_5",
     "rest_days","b2b_flag","is_home",
     "mins_last1","pts_last1","games_last10","min_drop_flag",
-    "team_pts_for_5","team_pts_for_10",
-    "opp_pts_allowed_5","opp_pts_allowed_10"]
+    "team_pts_for_5","team_pts_for_10_z",
+    "opp_pts_allowed_5","opp_pts_allowed_10_z"
+]
 
     X = df[features].astype(float)
     y = df["pts"].astype(float)
