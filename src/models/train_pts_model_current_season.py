@@ -118,11 +118,11 @@ if __name__ == "__main__":
     model = XGBRegressor(
         n_estimators=400,
         learning_rate=0.05,
-        max_depth=4,          # smaller tree
+        max_depth=4,          
         subsample=0.8,
         colsample_bytree=0.8,
-        reg_lambda=2.0,       # L2 regularization
-        reg_alpha=0.5,        # L1 regularization
+        reg_lambda=2.0,
+        reg_alpha=0.5,
         random_state=42
 )
 

@@ -90,7 +90,7 @@ def predict_probability_next_game(player_name: str, line: float, opp_team_abbr: 
     if df.empty or len(df) < 12:
         raise ValueError("Not enough recent games to compute rolling features (need ~12+).")
 
-    # Build rolling features using the latest AVAILABLE game as context
+    # Build rolling features using the latest available game as context
     df = df.sort_values("game_date").copy()
 
     # Player rolling
@@ -111,8 +111,7 @@ def predict_probability_next_game(player_name: str, line: float, opp_team_abbr: 
     df["games_last10"] = df["minutes"].shift(1).rolling(10).count()
     df["min_drop_flag"] = (df["mins_last1"] < (df["min_mean_10"] - 8)).astype(int)
 
-    # Rest: for "next game", we don't know the date here, so we set conservative defaults:
-    # You can upgrade later by adding schedule data.
+    # Rest: for "next game", don't know the date here so set conservative defaults:
     rest_days = 2
     b2b_flag = 0
 
@@ -134,10 +133,8 @@ def predict_probability_next_game(player_name: str, line: float, opp_team_abbr: 
     row["opp_pts_allowed_5"] = opp_allowed_5
     row["opp_pts_allowed_10"] = opp_allowed_10
 
-    # If your model expects z-scored versions, compute them here (optional).
-    # For now, only do this if those columns are in your features list.
     if "team_pts_for_10_z" in features or "opp_pts_allowed_10_z" in features:
-        # league stats from table (simple, good enough for MVP)
+        # league stats from table
         m_team, s_team, m_opp, s_opp = _get_league_env_stats(client)
 
         row["team_pts_for_10_z"] = (row["team_pts_for_10"] - m_team) / (s_team if s_team else 1.0)
@@ -151,7 +148,7 @@ def predict_probability_next_game(player_name: str, line: float, opp_team_abbr: 
     X = row[features].values.reshape(1, -1).astype(float)
     pred_mean = float(model.predict(X)[0])
 
-    # Safety cap (same idea as before)
+    # Safety cap
     pts_mean_10 = float(row["pts_mean_10"])
     cap = pts_mean_10 + 10.0
     pred_mean_capped = min(pred_mean, cap)

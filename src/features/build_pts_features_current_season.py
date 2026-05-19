@@ -1,7 +1,7 @@
 import pandas as pd
 from google.cloud import bigquery
 
-PROJECT_ID = "nba-prop-predictions"   # change if needed
+PROJECT_ID = "nba-prop-predictions" 
 DATASET = "nba_props"
 TABLE = "player_game_logs"
 SEASON = "2025-26"

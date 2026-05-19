@@ -23,7 +23,7 @@ def load_player_names():
 st.set_page_config(page_title="NBA Prop Explorer", layout="centered")
 
 st.title("🏀 NBA Prop Explorer (PTS)")
-st.caption("MVP dashboard: run your model without the terminal.")
+st.caption("Estimate player prop over/under probabilities using machine learning.")
 
 TEAM_ABBRS = [
     "ATL","BOS","BKN","CHA","CHI","CLE","DAL","DEN","DET","GSW",

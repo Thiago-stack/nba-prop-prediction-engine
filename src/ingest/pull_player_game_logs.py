@@ -67,7 +67,6 @@ def load_to_bigquery(df: pd.DataFrame) -> None:
     print(f"Loaded {len(df):,} rows into {table_id}")
 
 if __name__ == "__main__":
-    # Start small: current season only. Change as needed.
     season = "2025-26"
     df = fetch_league_player_gamelog(season)
     print(df.head())

@@ -17,12 +17,11 @@ DATASET = "nba_props"
 TARGET_TABLE = "player_game_logs"
 SEASON = "2025-26"
 
-# How aggressively to chunk date-range calls (smaller = more reliable, slower)
 CHUNK_DAYS = 3
 MAX_RETRIES = 6
 TIMEOUT_S = 180
 
-# If your table is empty, where to start (safe buffer before season tip-off)
+# If table is empty, where to start (safe buffer before season tip-off)
 FALLBACK_START_DATE = date(2025, 10, 1)
 
 # ----------------------------
